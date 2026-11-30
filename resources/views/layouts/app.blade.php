@@ -35,20 +35,40 @@
                     Dashboard
                 </a>
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">⇄</span>
-                    Transaksi
-                </span>
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">↙</span>
-                    Pemasukan
-                </span>
+                <a href="{{ route('transactions.index') }}"
+                class="nav-item {{
+                    request()->routeIs('transactions.index')
+                    && !in_array(request('type'), ['income', 'expense'], true)
+                        ? 'active' : ''
+                }}">
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">↗</span>
-                    Pengeluaran
-                </span>
+                <span class="nav-icon">⇄</span>
+                Transaksi
+                </a>
+
+                <a href="{{ route('transactions.index', ['type' => 'income']) }}"
+                class="nav-item {{
+                    request()->routeIs('transactions.index')
+                    && request('type') === 'income'
+                        ? 'active' : ''
+                }}">
+
+                <span class="nav-icon">↙</span>
+                Pemasukan
+                </a>
+
+                <a href="{{ route('transactions.index', ['type' => 'expense']) }}"
+                class="nav-item {{
+                    request()->routeIs('transactions.index')
+                    && request('type') === 'expense'
+                        ? 'active' : ''
+                }}">
+
+                <span class="nav-icon">↗</span>
+                Pengeluaran
+                </a>
+
 
                 <div class="menu-label">
                     PERENCANAAN

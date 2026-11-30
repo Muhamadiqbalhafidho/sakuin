@@ -630,3 +630,153 @@ a.nav-item:hover {
         padding: 18px;
     }
 }
+
+
+/* HALAMAN TRANSAKSI */
+
+.transaction-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0;
+}
+
+.transaction-tabs a {
+    padding: 11px 18px;
+    background: white;
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    color: var(--muted);
+    font-size: 13px;
+    font-weight: 600;
+    transition: .2s;
+}
+
+.transaction-tabs a.selected,
+.transaction-tabs a:hover {
+    background: var(--primary);
+    color: white;
+    border-color: var(--primary);
+}
+
+.transaction-page-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1.2fr);
+    gap: 20px;
+    align-items: start;
+}
+
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 9px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-height: 44px;
+    padding: 12px 14px;
+    background: #fff;
+    border: 1px solid #dce5e0;
+    border-radius: 9px;
+    color: var(--text);
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px #05966915;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.btn-primary {
+    width: 100%;
+    border: none;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    padding: 13px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primary:hover {
+    background: var(--primary-dark);
+}
+
+.alert-success,
+.alert-error {
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    font-size: 13px;
+}
+
+.alert-success {
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.alert-error {
+    background: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+}
+
+.alert-error ul {
+    margin-bottom: 0;
+    padding-left: 20px;
+    line-height: 1.8;
+}
+
+.pagination-simple {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 20px;
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.pagination-simple a {
+    color: var(--primary);
+    font-weight: 600;
+}
+
+@media (max-width: 1050px) {
+    .transaction-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .transaction-tabs {
+        gap: 6px;
+    }
+
+    .transaction-tabs a {
+        padding: 10px 12px;
+        font-size: 12px;
+    }
+}
