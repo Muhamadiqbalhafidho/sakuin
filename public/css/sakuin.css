@@ -780,3 +780,142 @@ a.nav-item:hover {
         font-size: 12px;
     }
 }
+
+
+
+/* EDIT DAN HAPUS TRANSAKSI */
+
+.transaction-actions {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    flex-shrink: 0;
+}
+
+.transaction-actions form {
+    margin: 0;
+}
+
+.btn-edit,
+.btn-delete {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 34px;
+    height: 34px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: .2s ease;
+}
+
+.btn-edit {
+    color: #2563eb;
+    background: #eff6ff;
+    border-color: #dbeafe;
+}
+
+.btn-edit:hover {
+    background: #dbeafe;
+}
+
+.btn-delete {
+    color: #dc2626;
+    background: #fef2f2;
+    border-color: #fee2e2;
+}
+
+.btn-delete:hover {
+    background: #fee2e2;
+}
+
+.btn-secondary {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    padding: 12px 20px;
+    background: white;
+    color: var(--muted);
+    border: 1px solid var(--border);
+    border-radius: 9px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    white-space: nowrap;
+}
+
+.btn-secondary:hover {
+    background: #f1f5f9;
+}
+
+.edit-page-grid {
+    display: grid;
+    grid-template-columns:
+        minmax(0, 1.4fr)
+        minmax(0, 1fr);
+    gap: 22px;
+    margin-top: 24px;
+    align-items: start;
+}
+
+.edit-alert {
+    margin-top: 20px;
+}
+
+.form-actions {
+    display: flex;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+.form-actions .btn-primary {
+    width: auto;
+    flex: 1;
+}
+
+.detail-row {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    padding: 15px 0;
+    border-bottom: 1px solid var(--border);
+    overflow-wrap: anywhere;
+}
+
+.detail-row span {
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.detail-row strong {
+    font-size: 14px;
+}
+
+/* RESPONSIVE EDIT DAN HAPUS */
+
+@media (max-width: 1050px) {
+    .edit-page-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .transaction-with-actions {
+        display: grid;
+        grid-template-columns: 42px minmax(0, 1fr) auto;
+        gap: 10px;
+    }
+
+    .transaction-with-actions .transaction-amount {
+        max-width: none;
+    }
+
+    .transaction-actions {
+        grid-column: 2 / -1;
+        justify-content: flex-end;
+    }
+
+    .form-actions {
+        flex-wrap: wrap;
+    }
+}

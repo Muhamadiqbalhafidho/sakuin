@@ -18,3 +18,20 @@ Route::post('/transactions', [
     TransactionController::class,
     'store'
 ])->name('transactions.store');
+
+
+// Edit transaksi
+Route::get('/transactions/{id}/edit', [
+    TransactionController::class, 'edit'
+])->name('transactions.edit');
+
+// Update transaksi
+Route::put('/transactions/{id}', [
+    TransactionController::class, 'update'
+])->name('transactions.update');
+
+// Hapus transaksi
+Route::delete('/transactions/{id}', [
+    TransactionController::class, 'destroy'
+])->name('transactions.destroy');
+

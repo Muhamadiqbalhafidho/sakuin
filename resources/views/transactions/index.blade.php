@@ -1,3 +1,4 @@
+
 @extends('layouts.app')
 
 @section('title', 'Transaksi Keuangan')
@@ -15,6 +16,7 @@
 <div class="balance-card">
     <div>
         <p class="balance-label">Saldo tersedia</p>
+
         <h2>
             Rp{{ number_format(
                 $summary['available_balance'], 0, ',', '.'
@@ -42,15 +44,17 @@
 
 </div>
 
+{{-- Notifikasi berhasil --}}
 @if (session('success'))
     <div class="alert-success">
         {{ session('success') }}
     </div>
 @endif
 
+{{-- Notifikasi kesalahan --}}
 @if ($errors->any())
     <div class="alert-error">
-        <strong>Transaksi belum dapat disimpan.</strong>
+        <strong>Permintaan belum dapat diproses.</strong>
 
         <ul>
             @foreach ($errors->all() as $error)
@@ -62,6 +66,7 @@
 
 <div class="transaction-page-grid">
 
+    {{-- FORM TAMBAH TRANSAKSI --}}
     <section class="panel">
 
         <div class="panel-heading">
@@ -84,7 +89,9 @@
                    name="type"
                    value="{{ $formType }}">
 
+            {{-- Nama transaksi --}}
             <div class="form-group">
+
                 <label for="title">Nama transaksi</label>
 
                 <input type="text"
@@ -94,9 +101,12 @@
                        value="{{ old('title') }}"
                        placeholder="Contoh: Uang saku"
                        required>
+
             </div>
 
+            {{-- Nominal transaksi --}}
             <div class="form-group">
+
                 <label for="amount">Nominal (Rp)</label>
 
                 <input type="number"
@@ -107,9 +117,12 @@
                        min="1"
                        step="1"
                        required>
+
             </div>
 
+            {{-- Kategori transaksi --}}
             <div class="form-group">
+
                 <label for="category_id">Kategori</label>
 
                 <select name="category_id"
@@ -121,9 +134,7 @@
                     @foreach ($categories as $category)
 
                         <option value="{{ $category->id }}"
-                            @selected(
-                                old('category_id') == $category->id
-                            )>
+                            @selected(old('category_id') == $category->id)>
 
                             {{ $category->name }}
 
@@ -132,9 +143,12 @@
                     @endforeach
 
                 </select>
+
             </div>
 
+            {{-- Tanggal transaksi --}}
             <div class="form-group">
+
                 <label for="transaction_date">
                     Tanggal transaksi
                 </label>
@@ -148,9 +162,12 @@
                            now('Asia/Jakarta')->toDateString()
                        ) }}"
                        required>
+
             </div>
 
+            {{-- Catatan transaksi --}}
             <div class="form-group">
+
                 <label for="notes">Catatan (opsional)</label>
 
                 <textarea id="notes"
@@ -158,6 +175,7 @@
                           rows="3"
                           maxlength="1000"
                           placeholder="Tambahkan catatan...">{{ old('notes') }}</textarea>
+
             </div>
 
             <button type="submit" class="btn-primary">
@@ -168,6 +186,7 @@
 
     </section>
 
+    {{-- RIWAYAT TRANSAKSI --}}
     <section class="panel">
 
         <div class="panel-heading">
@@ -179,8 +198,9 @@
 
         @forelse ($transactions as $transaction)
 
-            <div class="transaction-item">
+            <div class="transaction-item transaction-with-actions">
 
+                {{-- Ikon transaksi --}}
                 <div class="transaction-symbol
                     {{ $transaction->type === 'income'
                         ? 'income-icon' : 'expense-icon' }}">
@@ -190,24 +210,30 @@
 
                 </div>
 
+                {{-- Informasi transaksi --}}
                 <div class="transaction-information">
 
                     <strong>{{ $transaction->title }}</strong>
 
                     <small>
-                        {{ $transaction->category->name }}
+
+                        {{ $transaction->category?->name
+                            ?? 'Tanpa kategori' }}
+
                         ·
+
                         {{ $transaction->transaction_date->format('d/m/Y') }}
+
                     </small>
 
                 </div>
 
+                {{-- Nominal transaksi --}}
                 <strong class="transaction-amount
                     {{ $transaction->type === 'income'
                         ? 'text-income' : 'text-expense' }}">
 
-                    {{ $transaction->type === 'income'
-                        ? '+' : '-' }}
+                    {{ $transaction->type === 'income' ? '+' : '-' }}
 
                     Rp{{ number_format(
                         $transaction->amount, 0, ',', '.'
@@ -215,38 +241,113 @@
 
                 </strong>
 
+                {{-- Tombol aksi transaksi --}}
+                <div class="transaction-actions">
+
+                    {{-- Tombol edit --}}
+                    <a href="{{ route('transactions.edit', [
+                            'id' => $transaction->id
+                        ]) }}"
+                       class="btn-edit"
+                       title="Edit transaksi"
+                       aria-label="Edit transaksi">
+
+                        <svg width="17"
+                             height="17"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="1.8">
+
+                            <path d="M12 20h9"/>
+
+                            <path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L9 17l-4 1 1-4z"/>
+
+                        </svg>
+
+                    </a>
+
+                    {{-- Tombol hapus --}}
+                    <form method="POST"
+                          action="{{ route('transactions.destroy', [
+                              'id' => $transaction->id
+                          ]) }}"
+                          onsubmit="return confirm('Yakin ingin menghapus transaksi ini? Saldo akan dihitung ulang.');">
+
+                        @csrf
+                        @method('DELETE')
+
+                        <button type="submit"
+                                class="btn-delete"
+                                title="Hapus transaksi"
+                                aria-label="Hapus transaksi">
+
+                            <svg width="17"
+                                 height="17"
+                                 viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="1.8">
+
+                                <path d="M3 6h18"/>
+                                <path d="M8 6V3h8v3"/>
+                                <path d="M19 6l-1 15H6L5 6"/>
+                                <path d="M10 10v7M14 10v7"/>
+
+                            </svg>
+
+                        </button>
+
+                    </form>
+
+                </div>
+
             </div>
 
         @empty
 
+            {{-- Tampilan apabila transaksi masih kosong --}}
             <div class="empty-state">
+
                 <div class="empty-icon">⇄</div>
+
                 <h4>Belum ada transaksi</h4>
+
                 <p>Mulai catat aktivitas keuanganmu.</p>
+
             </div>
 
         @endforelse
 
-        <div class="pagination-simple">
+        {{-- PAGINATION --}}
+        @if ($transactions->hasPages())
 
-            @if ($transactions->previousPageUrl())
-                <a href="{{ $transactions->previousPageUrl() }}">
-                    Sebelumnya
-                </a>
-            @endif
+            <div class="pagination-simple">
 
-            <span>
-                Halaman {{ $transactions->currentPage() }}
-                dari {{ $transactions->lastPage() }}
-            </span>
+                @if ($transactions->previousPageUrl())
 
-            @if ($transactions->nextPageUrl())
-                <a href="{{ $transactions->nextPageUrl() }}">
-                    Selanjutnya
-                </a>
-            @endif
+                    <a href="{{ $transactions->previousPageUrl() }}">
+                        Sebelumnya
+                    </a>
 
-        </div>
+                @endif
+
+                <span>
+                    Halaman {{ $transactions->currentPage() }}
+                    dari {{ $transactions->lastPage() }}
+                </span>
+
+                @if ($transactions->nextPageUrl())
+
+                    <a href="{{ $transactions->nextPageUrl() }}">
+                        Selanjutnya
+                    </a>
+
+                @endif
+
+            </div>
+
+        @endif
 
     </section>
 

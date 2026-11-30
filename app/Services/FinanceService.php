@@ -110,4 +110,119 @@ class FinanceService
             return $lockedUser->transactions()->create($data);
         });
     }
+
+
+    public function update(
+        User $user,
+        int $id,
+        array $data
+    ): Transaction {
+        return DB::transaction(function () use ($user, $id, $data) {
+
+            $lockedUser = User::query()
+                ->lockForUpdate()
+                ->findOrFail($user->id);
+
+            $transaction = $lockedUser->transactions()
+                ->findOrFail($id);
+
+            $this->validateCategory($data);
+
+            $summary = $this->summary($lockedUser);
+
+            // Efek transaksi lama
+            $oldEffect = $this->transactionEffect(
+                $transaction->type,
+                (int) $transaction->amount
+            );
+
+            // Efek transaksi baru
+            $newEffect = $this->transactionEffect(
+                $data['type'],
+                (int) $data['amount']
+            );
+
+            // Hitung saldo setelah perubahan
+            $newBalance = $summary['available_balance']
+                - $oldEffect
+                + $newEffect;
+
+            if ($newBalance < 0) {
+                throw ValidationException::withMessages([
+                    'amount' =>
+                        'Perubahan transaksi ditolak karena saldo tersedia tidak mencukupi.',
+                ]);
+            }
+
+            $transaction->update($data);
+
+            return $transaction->refresh();
+        });
+    }
+
+    public function delete(User $user, int $id): void
+    {
+        DB::transaction(function () use ($user, $id) {
+
+            $lockedUser = User::query()
+                ->lockForUpdate()
+                ->findOrFail($user->id);
+
+            $transaction = $lockedUser->transactions()
+                ->findOrFail($id);
+
+            $summary = $this->summary($lockedUser);
+
+            $oldEffect = $this->transactionEffect(
+                $transaction->type,
+                (int) $transaction->amount
+            );
+
+            $newBalance = $summary['available_balance']
+                - $oldEffect;
+
+            if ($newBalance < 0) {
+                throw ValidationException::withMessages([
+                    'transaction' =>
+                        'Transaksi tidak dapat dihapus karena akan menyebabkan saldo negatif.',
+                ]);
+            }
+
+            $transaction->delete();
+        });
+    }
+
+    private function transactionEffect(
+        string $type,
+        int $amount
+    ): int {
+        $transaction = match ($type) {
+            'income' => new Income($amount),
+
+            'expense' => new Expense($amount),
+
+            default => throw ValidationException::withMessages([
+                'type' => 'Jenis transaksi tidak valid.',
+            ]),
+        };
+
+        return $transaction->applyTo(0);
+    }
+
+    private function validateCategory(array $data): void
+    {
+        $valid = Category::query()
+            ->whereKey($data['category_id'])
+            ->where('type', $data['type'])
+            ->exists();
+
+        if (!$valid) {
+            throw ValidationException::withMessages([
+                'category_id' =>
+                    'Kategori tidak sesuai jenis transaksi.',
+            ]);
+        }
+    }
+
+
 }
