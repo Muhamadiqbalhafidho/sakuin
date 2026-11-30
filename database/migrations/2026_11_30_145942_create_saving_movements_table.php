@@ -1,33 +1,39 @@
 <?php
 
-use Illuminate\Database\Migrations\Migration;
-use Illuminate\Database\Schema\Blueprint;
-use Illuminate\Support\Facades\Schema;
+namespace App\Models;
 
-return new class extends Migration
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+
+class SavingMovement extends Model
 {
-    public function up(): void
+    use HasFactory;
+
+    protected $table = 'saving_movements';
+
+    protected $fillable = [
+        'saving_goal_id',
+        'type',
+        'amount',
+        'movement_date',
+        'notes',
+    ];
+
+    protected $casts = [
+        'amount' => 'integer',
+        'movement_date' => 'date',
+    ];
+
+    /**
+     * Relasi riwayat transaksi tabungan
+     * dengan target tabungan.
+     */
+    public function savingGoal(): BelongsTo
     {
-        Schema::create('saving_movements', function (Blueprint $table) {
-            $table->id();
-
-            $table->foreignId('saving_goal_id')
-                ->constrained()
-                ->cascadeOnDelete();
-
-            $table->enum('type', ['deposit', 'withdrawal']);
-            $table->unsignedBigInteger('amount');
-            $table->date('movement_date');
-            $table->text('notes')->nullable();
-
-            $table->timestamps();
-
-            $table->index(['saving_goal_id', 'movement_date']);
-        });
+        return $this->belongsTo(
+            SavingGoal::class,
+            'saving_goal_id'
+        );
     }
-
-    public function down(): void
-    {
-        Schema::dropIfExists('saving_movements');
-    }
-};
+}
