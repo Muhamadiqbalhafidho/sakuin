@@ -9,6 +9,12 @@
 
     <link rel="stylesheet"
           href="{{ asset('css/sakuin.css') }}">
+
+<link rel="stylesheet"
+      href="{{ asset('css/saving-goals.css') }}?v=1">
+
+<link rel="stylesheet"
+      href="{{ asset('css/dashboard.css') }}?v=1">
 </head>
 
 <body>
@@ -27,69 +33,46 @@
 
             <div class="menu-label">MENU UTAMA</div>
 
-            <nav class="navigation">
 
-                <a href="{{ route('dashboard') }}"
-                   class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
-                    <span class="nav-icon">⌂</span>
-                    Dashboard
-                </a>
+                <nav class="navigation">
 
+                    <a href="{{ route('dashboard') }}"
+                    class="nav-item {{ request()->routeIs('dashboard') ? 'active' : '' }}">
 
-                <a href="{{ route('transactions.index') }}"
-                class="nav-item {{
-                    request()->routeIs('transactions.index')
-                    && !in_array(request('type'), ['income', 'expense'], true)
-                        ? 'active' : ''
-                }}">
+                        <span class="nav-icon">⌂</span>
+                        Dashboard
 
-                <span class="nav-icon">⇄</span>
-                Transaksi
-                </a>
+                    </a>
 
-                <a href="{{ route('transactions.index', ['type' => 'income']) }}"
-                class="nav-item {{
-                    request()->routeIs('transactions.index')
-                    && request('type') === 'income'
-                        ? 'active' : ''
-                }}">
+                    <a href="{{ route('transactions.index') }}"
+                    class="nav-item {{ request()->routeIs('transactions.*') ? 'active' : '' }}">
 
-                <span class="nav-icon">↙</span>
-                Pemasukan
-                </a>
+                        <span class="nav-icon">⇄</span>
+                        Transaksi
 
-                <a href="{{ route('transactions.index', ['type' => 'expense']) }}"
-                class="nav-item {{
-                    request()->routeIs('transactions.index')
-                    && request('type') === 'expense'
-                        ? 'active' : ''
-                }}">
+                    </a>
 
-                <span class="nav-icon">↗</span>
-                Pengeluaran
-                </a>
+                    @if (\Illuminate\Support\Facades\Route::has('saving-goals.index'))
 
+                        <a href="{{ route('saving-goals.index') }}"
+                        class="nav-item {{ request()->routeIs('saving-goals.*') ? 'active' : '' }}">
 
-                <div class="menu-label">
-                    PERENCANAAN
-                </div>
+                            <span class="nav-icon">◎</span>
+                            Target Tabungan
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">◎</span>
-                    Target Tabungan
-                </span>
+                        </a>
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">▤</span>
-                    Anggaran
-                </span>
+                    @else
 
-                <span class="nav-item unavailable">
-                    <span class="nav-icon">▥</span>
-                    Laporan Keuangan
-                </span>
+                        <span class="nav-item unavailable">
+                            <span class="nav-icon">◎</span>
+                            Target Tabungan
+                        </span>
 
-            </nav>
+                    @endif
+
+                </nav>
+
 
             <div class="sidebar-footer">
                 <strong>SAKUIN</strong>

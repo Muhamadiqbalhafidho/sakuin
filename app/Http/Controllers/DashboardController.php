@@ -45,10 +45,20 @@ class DashboardController extends Controller
 
         $savingGoalCount = $user->savingGoals()->count();
 
-        $budget = $user->budgets()
-            ->where('month', $now->month)
-            ->where('year', $now->year)
-            ->first();
+
+        // Menentukan skala grafik
+        $chartMax = max($monthlyIncome, $monthlyExpense, 1);
+
+        // Tinggi batang grafik dalam persen
+        $incomeHeight = ($monthlyIncome / $chartMax) * 100;
+
+        $expenseHeight = ($monthlyExpense / $chartMax) * 100;
+
+        // Persentase pengeluaran terhadap pemasukan
+        $expensePercentage = $monthlyIncome > 0
+            ? ($monthlyExpense / $monthlyIncome) * 100
+            : null;
+
 
         return view('dashboard', [
             'totalBalance' => $summary['total_balance'],
@@ -58,9 +68,13 @@ class DashboardController extends Controller
             'monthlyExpense' => $monthlyExpense,
             'recentTransactions' => $recentTransactions,
             'savingGoalCount' => $savingGoalCount,
-            'budget' => $budget,
             'currentMonth' => $now->locale('id')
                 ->translatedFormat('F Y'),
+
+            'chartMax' => $chartMax,
+            'incomeHeight' => $incomeHeight,
+            'expenseHeight' => $expenseHeight,
+            'expensePercentage' => $expensePercentage,
         ]);
     }
 }

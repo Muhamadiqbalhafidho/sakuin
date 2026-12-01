@@ -1,0 +1,238 @@
+
+/* SAKUIN DASHBOARD CHART V1 */
+
+.finance-chart {
+    margin-bottom: 24px;
+    padding: 26px;
+}
+
+.chart-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    gap: 14px;
+    margin-bottom: 24px;
+}
+
+.chart-heading h3 {
+    margin: 0 0 8px;
+    font-size: 18px;
+    color: #172b25;
+}
+
+.chart-heading p {
+    margin: 0;
+    color: #64748b;
+    font-size: 13px;
+}
+
+.chart-period {
+    padding: 9px 13px;
+    background: #f4f7f6;
+    color: #64748b;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+/* LEGENDA */
+
+.chart-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    justify-content: center;
+    margin: 20px 0 30px;
+}
+
+.chart-legend span {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: #64748b;
+}
+
+.chart-legend i {
+    display: inline-block;
+    width: 11px;
+    height: 11px;
+    border-radius: 3px;
+}
+
+.legend-income {
+    background: #059669;
+}
+
+.legend-expense {
+    background: #ef4444;
+}
+
+/* AREA GRAFIK */
+
+.chart-area {
+    display: flex;
+    gap: 16px;
+    height: 220px;
+}
+
+.chart-axis {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    text-align: right;
+    font-size: 11px;
+    color: #64748b;
+    flex-shrink: 0;
+}
+
+.chart-plot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    flex: 1;
+    min-width: 0;
+    align-items: end;
+    background: repeating-linear-gradient(
+        to top,
+        #e5e7eb 0,
+        #e5e7eb 1px,
+        transparent 1px,
+        transparent 25%
+    );
+    border-top: 1px solid #e5e7eb;
+}
+
+.chart-column {
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    height: 100%;
+}
+
+.chart-bar {
+    width: 42%;
+    max-width: 105px;
+    border-radius: 9px 9px 0 0;
+    transition: height .3s ease;
+}
+
+.income-bar {
+    background: linear-gradient(
+        to top, #047857, #34d399
+    );
+}
+
+.expense-bar {
+    background: linear-gradient(
+        to top, #dc2626, #f87171
+    );
+}
+
+/* LABEL NOMINAL */
+
+.chart-labels {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    margin-top: 18px;
+}
+
+.chart-labels > div {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    text-align: center;
+    min-width: 0;
+}
+
+.chart-labels span {
+    font-size: 12px;
+    color: #64748b;
+}
+
+.chart-labels strong {
+    font-size: 17px;
+    overflow-wrap: anywhere;
+}
+
+/* RINGKASAN PENGELUARAN */
+
+.chart-insight {
+    background: #f8faf9;
+    border: 1px solid #e5eae7;
+    border-radius: 12px;
+    margin-top: 26px;
+    padding: 18px;
+}
+
+.chart-insight-heading {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+    font-size: 13px;
+}
+
+.expense-track {
+    width: 100%;
+    height: 10px;
+    background: #e5e7eb;
+    border-radius: 20px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.expense-fill {
+    height: 100%;
+    border-radius: 20px;
+}
+
+.expense-fill.safe {
+    background: #059669;
+}
+
+.expense-fill.warning {
+    background: #f59e0b;
+}
+
+.expense-fill.danger {
+    background: #dc2626;
+}
+
+.chart-insight p {
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.6;
+    margin: 8px 0 0;
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 768px) {
+
+    .finance-chart {
+        padding: 18px;
+    }
+
+    .chart-area {
+        height: 170px;
+        gap: 10px;
+    }
+
+    .chart-axis {
+        font-size: 9px;
+    }
+
+    .chart-bar {
+        width: 55%;
+    }
+
+    .chart-labels strong {
+        font-size: 14px;
+    }
+
+    .chart-heading h3 {
+        font-size: 16px;
+    }
+}

@@ -4,25 +4,6 @@
 
 @section('content')
 
-<div class="welcome-section">
-
-    <div>
-        <span class="eyebrow">KEUANGAN PRIBADI</span>
-
-        <h1>Halo, selamat datang! 👋</h1>
-
-        <p>
-            Yuk, kelola keuanganmu dan capai tujuanmu
-            bersama SAKUIN.
-        </p>
-    </div>
-
-    <div class="period-label">
-        {{ $currentMonth }}
-    </div>
-
-</div>
-
 <!-- Saldo utama -->
 <div class="balance-card">
 
@@ -94,6 +75,179 @@
     </div>
 
 </div>
+
+
+<!-- GRAFIK KEUANGAN -->
+
+<section class="panel finance-chart">
+
+    <div class="chart-heading">
+
+        <div>
+            <h3>Grafik Keuangan</h3>
+
+            <p>
+                Perbandingan pemasukan dan pengeluaran bulan ini.
+            </p>
+        </div>
+
+        <span class="chart-period">
+            {{ $currentMonth }}
+        </span>
+
+    </div>
+
+    <div class="chart-legend">
+
+        <span>
+            <i class="legend-income"></i>
+            Pemasukan
+        </span>
+
+        <span>
+            <i class="legend-expense"></i>
+            Pengeluaran
+        </span>
+
+    </div>
+
+    <div class="chart-area">
+
+        <div class="chart-axis">
+
+            @for ($i = 4; $i >= 0; $i--)
+
+                <span>
+                    Rp{{ number_format(
+                        ($chartMax / 4) * $i,
+                        0, ',', '.'
+                    ) }}
+                </span>
+
+            @endfor
+
+        </div>
+
+        <div class="chart-plot">
+
+            <div class="chart-column">
+
+                <div class="chart-bar income-bar"
+                     style="height: {{ $incomeHeight }}%;"
+                     title="Rp{{ number_format(
+                         $monthlyIncome, 0, ',', '.'
+                     ) }}">
+                </div>
+
+            </div>
+
+            <div class="chart-column">
+
+                <div class="chart-bar expense-bar"
+                     style="height: {{ $expenseHeight }}%;"
+                     title="Rp{{ number_format(
+                         $monthlyExpense, 0, ',', '.'
+                     ) }}">
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="chart-labels">
+
+        <div>
+            <span>Pemasukan</span>
+
+            <strong class="text-income">
+                Rp{{ number_format(
+                    $monthlyIncome, 0, ',', '.'
+                ) }}
+            </strong>
+        </div>
+
+        <div>
+            <span>Pengeluaran</span>
+
+            <strong class="text-expense">
+                Rp{{ number_format(
+                    $monthlyExpense, 0, ',', '.'
+                ) }}
+            </strong>
+        </div>
+
+    </div>
+
+    <div class="chart-insight">
+
+        <div class="chart-insight-heading">
+
+            <strong>Persentase Pengeluaran</strong>
+
+            @if ($expensePercentage !== null)
+
+                <strong>
+                    {{ number_format(
+                        $expensePercentage, 2, ',', '.'
+                    ) }}%
+                </strong>
+
+            @endif
+
+        </div>
+
+        @if ($expensePercentage !== null)
+
+            <div class="expense-track">
+
+                <div class="expense-fill
+                    {{ $expensePercentage >= 100
+                        ? 'danger'
+                        : ($expensePercentage >= 80
+                            ? 'warning'
+                            : 'safe') }}"
+
+                     style="width: {{ min(
+                         $expensePercentage, 100
+                     ) }}%;">
+                </div>
+
+            </div>
+
+            <p>
+                @if ($expensePercentage >= 100)
+
+                    Pengeluaran bulan ini telah mencapai
+                    atau melebihi pemasukan.
+
+                @elseif ($expensePercentage >= 80)
+
+                    Pengeluaran mendekati jumlah pemasukan
+                    bulan ini.
+
+                @else
+
+                    Pengeluaran masih di bawah pemasukan
+                    bulan ini.
+
+                @endif
+            </p>
+
+        @else
+
+            <p>
+                Persentase belum dapat dihitung karena
+                belum ada pemasukan bulan ini.
+            </p>
+
+        @endif
+
+    </div>
+
+</section>
+
 
 <!-- Konten utama dashboard -->
 <div class="dashboard-grid">
@@ -192,54 +346,6 @@
                     <p>
                         Mulai menabung untuk sesuatu
                         yang ingin kamu capai.
-                    </p>
-                </div>
-
-            @endif
-
-        </section>
-
-        <!-- Anggaran bulanan -->
-        <section class="panel">
-
-            <div class="panel-heading">
-                <h3>Anggaran Bulanan</h3>
-                <span class="optional-label">Opsional</span>
-            </div>
-
-            @if ($budget && $budget->amount > 0)
-
-                @php
-                    $percentage = ($monthlyExpense / $budget->amount) * 100;
-                @endphp
-
-                <strong>
-                    Rp{{ number_format($monthlyExpense, 0, ',', '.') }}
-                    /
-                    Rp{{ number_format($budget->amount, 0, ',', '.') }}
-                </strong>
-
-                <progress
-                    class="progress-bar
-                        {{ $percentage >= 100 ? 'over-budget' : '' }}"
-                    value="{{ min($percentage, 100) }}"
-                    max="100"
-                    aria-label="Penggunaan anggaran">
-                </progress>
-
-                <small class="muted">
-                    {{ number_format($percentage, 1, ',', '.') }}%
-                    anggaran terpakai
-                </small>
-
-            @else
-
-                <div class="small-empty-state">
-                    <div class="empty-icon">▤</div>
-                    <h4>Anggaran belum diatur</h4>
-                    <p>
-                        Atur batas pengeluaran
-                        agar keuangan lebih terkontrol.
                     </p>
                 </div>
 
