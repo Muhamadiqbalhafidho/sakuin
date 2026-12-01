@@ -2,6 +2,7 @@
 - Nama : Muhamad Iqbal Hafidho
 - NPM : 2371020090
 - Program Studi : Sistem Informasi
+- kelas : 7C
 - fakultas : Sains dan Teknologi
 - Universitas : UIN Raden Intan Lampung
 
