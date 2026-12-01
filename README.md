@@ -1,58 +1,234 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# identitas mahasiswa
+- Nama : Muhamad Iqbal Hafidho
+- NPM : 2371020090
+- Program Studi : Sistem Informasi
+- fakultas : Sains dan Teknologi
+- Universitas : UIN Raden Intan Lampung
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+# SAKUIN
 
-## About Laravel
+SAKUIN adalah aplikasi berbasis web untuk membantu
+pelajar, mahasiswa, dan masyarakat dalam mencatat
+serta mengelola keuangan pribadi.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+Aplikasi ini dikembangkan sebagai proyek tugas
+ujian komprehensif bidang teknologi informasi.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+## Fitur Utama
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+### Dashboard
+- Informasi saldo tersedia.
+- Total pemasukan dan pengeluaran.
+- Total uang dimiliki.
+- Total tabungan.
+- Grafik keuangan.
+- Filter laporan berdasarkan bulan dan tahun.
 
-## Learning Laravel
+### Transaksi
+- Menambahkan pemasukan.
+- Menambahkan pengeluaran.
+- Melihat riwayat transaksi.
+- Mengubah transaksi.
+- Menghapus transaksi.
+- Filter jenis transaksi.
+- Validasi nominal dan saldo.
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
+### Target Tabungan
+- Membuat target tabungan.
+- Mengubah target tabungan.
+- Melakukan setoran tabungan.
+- Melakukan penarikan tabungan.
+- Melihat progres pencapaian.
+- Menghapus target dengan saldo kosong.
 
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+## Teknologi yang Digunakan
 
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
+| Teknologi | Keterangan |
+|---|---|
+| PHP 8.3 | Bahasa pemrograman |
+| Laravel 13 | Framework backend |
+| MySQL 8.4 | Database |
+| Blade | Template engine |
+| HTML dan CSS | Antarmuka pengguna |
+| JavaScript | Interaksi antarmuka |
+| Nginx | Web server |
+| Docker | Containerization |
+| Docker Compose | Pengelolaan container |
+| Git dan GitHub | Version control |
+| Visual Studio Code | Code editor |
 
-## Agentic Development
+## Implementasi Fundamental Pemrograman
 
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+- Variabel dan tipe data.
+- Operator aritmatika dan logika.
+- Percabangan.
+- Perulangan.
+- Array dan struktur data.
+- Function dan method.
+- Validasi input.
 
-```bash
-composer require laravel/boost --dev
+## Object-Oriented Programming
 
-php artisan boost:install
-```
+SAKUIN menerapkan konsep OOP dalam
+pengelolaan transaksi keuangan.
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+- Encapsulation.
+- Inheritance.
+- Polymorphism.
+- Abstraction.
 
-## Contributing
+Logika bisnis dipusatkan pada FinanceService
+agar dapat digunakan kembali oleh controller
+web dan REST API.
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+## Arsitektur Aplikasi
 
-## Code of Conduct
+Aplikasi menggunakan arsitektur MVC
+(Model, View, Controller) dengan service layer.
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Alur aplikasi:
 
-## Security Vulnerabilities
+Browser / API Client
+        |
+      Nginx
+        |
+Laravel Controller
+        |
+  FinanceService
+        |
+      Model
+        |
+      MySQL
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+## Arsitektur Docker
 
-## License
+SAKUIN menggunakan tiga container:
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+| Container | Fungsi |
+|---|---|
+| sakuin-app | PHP dan Laravel |
+| sakuin-nginx | Web server |
+| sakuin-mysql | Database MySQL |
+
+Data MySQL disimpan menggunakan Docker volume
+agar tetap tersedia setelah container dihentikan.
+
+## REST API
+
+Base URL:
+
+    http://localhost:8081/api
+
+| Method | Endpoint | Keterangan |
+|---|---|---|
+| GET | /summary | Ringkasan keuangan |
+| GET | /transactions | Daftar transaksi |
+| GET | /transactions/{id} | Detail transaksi |
+| POST | /transactions | Tambah transaksi |
+| PUT | /transactions/{id} | Ubah transaksi |
+| DELETE | /transactions/{id} | Hapus transaksi |
+
+API menggunakan format JSON untuk pertukaran data.
+
+## Error Handling
+
+Sistem menggunakan validasi Laravel dan
+mekanisme try-catch untuk menangani kesalahan.
+
+| Status Code | Keterangan |
+|---|---|
+| 200 | Request berhasil |
+| 201 | Data berhasil dibuat |
+| 404 | Data tidak ditemukan |
+| 422 | Validasi gagal |
+| 500 | Kesalahan internal server |
+
+## Instalasi
+
+### Persyaratan
+
+- Git
+- Docker Desktop
+- Docker Compose
+
+### Clone Repository
+
+    git clone https://github.com/Muhamadiqbalhafidho/sakuin
+    cd sakuin
+
+### Konfigurasi Environment
+
+Buat file .env berdasarkan .env.example.
+
+Pada Windows PowerShell:
+
+    Copy-Item .env.example .env
+
+Sesuaikan konfigurasi database dengan
+service MySQL pada compose.yaml.
+
+### Build dan Jalankan Docker
+
+    docker compose build app
+    docker compose up -d
+
+### Instalasi Dependency
+
+    docker compose exec app composer install
+
+### Generate Application Key
+
+    docker compose exec app php artisan key:generate
+
+### Migration dan Seeder
+
+    docker compose exec app php artisan migrate --seed
+
+### Akses Aplikasi
+
+    http://localhost:8081
+
+### Menghentikan Aplikasi
+
+    docker compose stop
+
+### Menjalankan Kembali Aplikasi
+
+    docker compose up -d
+
+## Pengujian REST API
+
+Pengujian dilakukan melalui terminal PowerShell
+Visual Studio Code menggunakan curl.
+
+Contoh request:
+
+    curl.exe -i http://localhost:8081/api/summary
+
+## Pengujian Docker
+
+    docker compose ps
+    docker compose build app
+    docker build -t sakuin-app:kompre .
+    docker run --rm --entrypoint php sakuin-app:kompre -v
+
+## Keamanan dan Batasan
+
+SAKUIN merupakan aplikasi demonstrasi lokal
+untuk satu pengguna.
+
+Aplikasi belum menggunakan autentikasi pengguna
+dan tidak ditujukan untuk deployment publik.
+
+## Tujuan Pengembangan
+
+Proyek ini dibuat untuk mendemonstrasikan
+penerapan fundamental pemrograman, OOP,
+arsitektur MVC, REST API, JSON, error handling,
+database, Docker, dan version control.
+
+## Versi
+
+SAKUIN v1.0
+
+Dikembangkan untuk tugas ujian komprehensif.
