@@ -10,6 +10,7 @@ use App\Domain\Finance\Income;
 use App\Domain\Finance\Expense;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\ValidationException;
+use App\Models\SavingGoal;
 
 class FinanceService
 {
@@ -223,6 +224,100 @@ class FinanceService
             ]);
         }
     }
+
+
+
+public function savingGoalBalance(SavingGoal $goal): int
+{
+    $deposit = (int) $goal->movements()
+        ->where('type', 'deposit')
+        ->sum('amount');
+
+    $withdrawal = (int) $goal->movements()
+        ->where('type', 'withdrawal')
+        ->sum('amount');
+
+    return $deposit - $withdrawal;
+}
+
+public function moveSaving(
+    User $user,
+    int $id,
+    string $type,
+    int $amount
+): SavingMovement {
+    return DB::transaction(function () use (
+        $user, $id, $type, $amount
+    ) {
+        $lockedUser = User::query()
+            ->lockForUpdate()
+            ->findOrFail($user->id);
+
+        $goal = $lockedUser->savingGoals()
+            ->findOrFail($id);
+
+        if ($amount <= 0) {
+            throw ValidationException::withMessages([
+                'amount' => 'Nominal harus lebih dari nol.',
+            ]);
+        }
+
+        if (!in_array($type, ['deposit', 'withdrawal'], true)) {
+            throw ValidationException::withMessages([
+                'type' => 'Jenis aktivitas tidak valid.',
+            ]);
+        }
+
+        if ($type === 'deposit') {
+
+            $summary = $this->summary($lockedUser);
+
+            if ($amount > $summary['available_balance']) {
+                throw ValidationException::withMessages([
+                    'amount' => 'Saldo tersedia tidak mencukupi.',
+                ]);
+            }
+
+        } else {
+
+            $balance = $this->savingGoalBalance($goal);
+
+            if ($amount > $balance) {
+                throw ValidationException::withMessages([
+                    'amount' => 'Saldo tabungan tidak mencukupi.',
+                ]);
+            }
+        }
+
+        return $goal->movements()->create([
+            'type' => $type,
+            'amount' => $amount,
+            'movement_date' => now('Asia/Jakarta')->toDateString(),
+        ]);
+    });
+}
+
+public function deleteSavingGoal(User $user, int $id): void
+{
+    DB::transaction(function () use ($user, $id) {
+
+        $lockedUser = User::query()
+            ->lockForUpdate()
+            ->findOrFail($user->id);
+
+        $goal = $lockedUser->savingGoals()
+            ->findOrFail($id);
+
+        if ($this->savingGoalBalance($goal) !== 0) {
+            throw ValidationException::withMessages([
+                'saving_goal' =>
+                    'Tarik seluruh tabungan sebelum menghapus target.',
+            ]);
+        }
+
+        $goal->delete();
+    });
+}
 
 
 }

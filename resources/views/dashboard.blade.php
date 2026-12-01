@@ -29,6 +29,138 @@
 
 </div>
 
+
+<!-- FILTER PERIODE KEUANGAN -->
+
+@if (session('filter_error'))
+    <div class="alert-error period-alert">
+        {{ session('filter_error') }}
+    </div>
+@endif
+
+<section class="panel period-filter">
+
+    <div class="period-filter-heading">
+
+        <div class="period-filter-icon">
+
+            <svg width="23" height="23"
+                 viewBox="0 0 24 24"
+                 fill="none"
+                 stroke="currentColor"
+                 stroke-width="1.8"
+                 stroke-linecap="round"
+                 stroke-linejoin="round">
+
+                <rect x="3" y="5"
+                      width="18" height="16"
+                      rx="2"/>
+
+                <path d="M16 3v4M8 3v4M3 10h18"/>
+
+            </svg>
+
+        </div>
+
+        <div>
+            <h3>Periode Keuangan</h3>
+
+            <p>
+                Lihat ringkasan berdasarkan bulan dan tahun.
+            </p>
+        </div>
+
+    </div>
+
+    <form method="GET"
+          action="{{ route('dashboard') }}"
+          class="period-filter-form">
+
+        <div class="period-field">
+
+            <label for="filter-month">Bulan</label>
+
+            <select name="month" id="filter-month">
+
+                @foreach ($months as $number => $monthName)
+
+                    <option value="{{ $number }}"
+                        @selected($selectedMonth == $number)>
+
+                        {{ $monthName }}
+
+                    </option>
+
+                @endforeach
+
+            </select>
+
+        </div>
+
+        <div class="period-field">
+
+            <label for="filter-year">Tahun</label>
+
+            <select name="year" id="filter-year">
+
+                @foreach ($years as $year)
+
+                    <option value="{{ $year }}"
+                        @selected($selectedYear == $year)>
+
+                        {{ $year }}
+
+                    </option>
+
+                @endforeach
+
+            </select>
+
+        </div>
+
+        <div class="period-filter-actions">
+
+            <button type="submit"
+                    class="btn-primary btn-filter">
+
+                <svg width="17" height="17"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round"
+                     stroke-linejoin="round">
+
+                    <path d="M4 5h16l-6 7v6l-4 2v-8z"/>
+
+                </svg>
+
+                Terapkan
+
+            </button>
+
+            <a href="{{ route('dashboard') }}"
+               class="btn-secondary btn-reset">
+
+                Reset
+
+            </a>
+
+        </div>
+
+    </form>
+
+</section>
+
+<div class="period-summary-label">
+
+    <span>Ringkasan Keuangan</span>
+
+    <strong>{{ $currentMonth }}</strong>
+
+</div>
+
+
 <!-- Ringkasan keuangan -->
 <div class="summary-grid">
 
@@ -87,7 +219,8 @@
             <h3>Grafik Keuangan</h3>
 
             <p>
-                Perbandingan pemasukan dan pengeluaran bulan ini.
+                Perbandingan pemasukan dan pengeluaran
+                periode {{ $currentMonth }}.
             </p>
         </div>
 

@@ -5,14 +5,6 @@
 
 @section('content')
 
-<div class="welcome-section">
-    <div>
-        <span class="eyebrow">PENCATATAN KEUANGAN</span>
-        <h1>Transaksi Keuangan</h1>
-        <p>Catat dan pantau aktivitas keuanganmu.</p>
-    </div>
-</div>
-
 <div class="balance-card">
     <div>
         <p class="balance-label">Saldo tersedia</p>

@@ -236,3 +236,201 @@
         font-size: 16px;
     }
 }
+
+
+/* =====================================
+   FILTER PERIODE DASHBOARD SAKUIN
+===================================== */
+
+.period-filter {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 24px;
+    margin-top: 24px;
+    margin-bottom: 24px;
+    padding: 22px;
+}
+
+.period-filter-heading {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex: 1;
+    min-width: 230px;
+}
+
+.period-filter-icon {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #ecfdf5;
+    color: #047857;
+    border-radius: 12px;
+}
+
+.period-filter-heading h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #172b25;
+}
+
+.period-filter-heading p {
+    margin: 0;
+    font-size: 12px;
+    line-height: 1.6;
+    color: #64748b;
+}
+
+/* FORM FILTER */
+
+.period-filter-form {
+    display: flex;
+    align-items: flex-end;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.period-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    min-width: 105px;
+}
+
+.period-field label {
+    font-size: 12px;
+    font-weight: 600;
+    color: #334155;
+}
+
+.period-field select {
+    width: 100%;
+    min-height: 43px;
+    padding: 10px 14px;
+    background: #ffffff;
+    border: 1px solid #dce5e0;
+    border-radius: 9px;
+    color: #172b25;
+    font: inherit;
+    font-size: 13px;
+    outline: none;
+    cursor: pointer;
+}
+
+.period-field select:focus {
+    border-color: #059669;
+    box-shadow: 0 0 0 3px #05966915;
+}
+
+/* TOMBOL FILTER */
+
+.period-filter-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.period-filter-actions .btn-filter {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: auto;
+    min-height: 43px;
+    padding: 11px 16px;
+    font-size: 13px;
+    white-space: nowrap;
+}
+
+.period-filter-actions .btn-reset {
+    min-height: 43px;
+    padding: 11px 15px;
+    font-size: 13px;
+}
+
+/* LABEL RINGKASAN */
+
+.period-summary-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 24px 0 12px;
+}
+
+.period-summary-label span {
+    font-size: 16px;
+    font-weight: 700;
+    color: #172b25;
+}
+
+.period-summary-label strong {
+    padding: 7px 12px;
+    background: #e7f5ee;
+    color: #047857;
+    border-radius: 8px;
+    font-size: 12px;
+}
+
+.period-alert {
+    margin-top: 20px;
+}
+
+/* RESPONSIVE TABLET */
+
+@media (max-width: 1100px) {
+
+    .period-filter-form {
+        width: 100%;
+    }
+
+    .period-field {
+        flex: 1;
+    }
+}
+
+/* RESPONSIVE HP */
+
+@media (max-width: 768px) {
+
+    .period-filter {
+        padding: 18px;
+        gap: 20px;
+    }
+
+    .period-filter-heading {
+        min-width: 0;
+    }
+
+    .period-filter-form {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+
+    .period-field {
+        min-width: 0;
+    }
+
+    .period-filter-actions {
+        grid-column: 1 / -1;
+        display: grid;
+        grid-template-columns: 1fr auto;
+    }
+
+    .period-filter-actions .btn-filter {
+        width: 100%;
+    }
+
+    .period-summary-label span {
+        font-size: 14px;
+    }
+}
+
