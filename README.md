@@ -3,8 +3,11 @@
 - NPM : 2371020090
 - Program Studi : Sistem Informasi
 - kelas : 7C
+- Kelompok kompre : 16
 - fakultas : Sains dan Teknologi
 - Universitas : UIN Raden Intan Lampung
+- https://github.com/Muhamadiqbalhafidho/sakuin.git
+- Video Tutorial : https://drive.google.com/file/d/1i35AbSsxCSlluOf57bXL8vrJF2Qs7Yo4/view?usp=sharing
 
 # SAKUIN
 
@@ -155,7 +158,9 @@ mekanisme try-catch untuk menangani kesalahan.
 ### Clone Repository
 
     git clone https://github.com/Muhamadiqbalhafidho/sakuin
-    cd sakuin
+    cd sakuin 
+    
+    https://drive.google.com/file/d/1i35AbSsxCSlluOf57bXL8vrJF2Qs7Yo4/view?usp=sharing
 
 ### Konfigurasi Environment
 

@@ -1,0 +1,14 @@
+ app/Models/Budget.php                              | 29 [32m++++++++++[m
+ app/Models/Category.php                            | 20 [32m+++++++[m
+ app/Models/SavingGoal.php                          | 29 [32m++++++++++[m
+ app/Models/SavingMovement.php                      | 10 [32m++++[m
+ app/Models/Transaction.php                         | 36 [32m+++++++++++++[m
+ app/Models/User.php                                | 17 [32m++++++[m
+ .../2026_11_30_145939_create_categories_table.php  | 28 [32m++++++++++[m
+ ...2026_11_30_145940_create_transactions_table.php | 39 [32m++++++++++++++[m
+ ...2026_11_30_145941_create_saving_goals_table.php | 34 [32m++++++++++++[m
+ ..._11_30_145942_create_saving_movements_table.php | 33 [32m++++++++++++[m
+ .../2026_11_30_145943_create_budgets_table.php     | 32 [32m+++++++++++[m
+ database/seeders/CategorySeeder.php                | 63 [32m++++++++++++++++++++++[m
+ database/seeders/DatabaseSeeder.php                | 14 [32m+[m[31m----[m
+ 13 files changed, 372 insertions(+), 12 deletions(-)
